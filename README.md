@@ -30,10 +30,6 @@ scripts/
   main/                   Fig. 1-4
   ed_si/                  Extended Data Fig. 1-3 and Fig. S1-S9
   make_all_figures.py     Draws every figure
-figures/
-  main/                   Fig1.png ... Fig4.png
-  extended_data/          ED_Fig1.png ... ED_Fig3.png
-  supplementary/          Fig_S1.png ... Fig_S9.png
 ```
 
 ## Installation
