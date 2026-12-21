@@ -10,16 +10,6 @@ Data and code for the main, Extended Data and Supplementary figures.
 
 ```
 data/
-  raw/                    Input data
-    satellite_data/         GIMMS, MODIS and VIIRS phenology; base raster
-    climate_data/           Annual climate tables and daily T, P and radiation images 1982-2024 (about 36 GB)
-    pep725_data/            PEP725 ground observations
-    phenocam_data/          PhenoCam sites
-    flux_data/              FLUXNET sites
-    spruce_data/            SPRUCE warming experiment
-    veg_class_data/         Vegetation classes
-    shapefiles/             Natural Earth coastlines and land (10m and 110m)
-    cesm2/                  CESM2 daily T and P 2025-2100 at the model cells (cells/), and a 20-cell sample
   processed/              Intermediate results produced by scripts/analysis and read by the figure scripts
     preseason_cache/        Preseason T, P, radiation and SOS per pixel (Fig. 2)
     dml/                    Double machine learning coefficients (Fig. 3)
@@ -98,46 +88,6 @@ accumulate from DOY 174, and EOS is the first day the sum reaches a critical thr
 - **CDDTP**, **SIAMTP**: the CDD and SIAM thresholds multiplied by exp(a D), where
   D = z(z(P_pre) - z(T_pre)) is a preseason precipitation-minus-temperature index
   (low D = hot and dry preseason). P_pre and T_pre use each pixel's preseason windows from Fig. 2.
-
-## Recomputing data/processed
-
-The figure scripts read the files in `data/processed`. To rebuild them from `data/raw`, run in order:
-
-1. **Preseason climate per pixel, Fig. 2-3** (about 20 min): T, P and radiation over the 1-9 months
-   before each pixel's mean EOS, and the window with the largest |r| with EOS.
-
-   ```bash
-   python scripts/analysis/build_preseason.py        # -> data/processed/preseason_cache/
-   ```
-
-2. **Model inputs per cell, Fig. 4 and Fig. S5-S8** (about 15 min): GIMMS pixels with 41 complete years
-   averaged onto the CESM2 grid, daily T and P per cell, preseason T and P over the step-1 windows, and the list of
-   2,093 evaluated cells.
-
-   ```bash
-   python scripts/analysis/build_model_inputs.py     # -> data/processed/model_inputs/, model_evaluation/cells.csv
-   ```
-
-   Both scripts take `--out DIR` to write to another folder.
-
-3. **Fig. 3 DML coefficients** (about 3 min): `python scripts/analysis/compute_dml.py`
-
-4. **Model evaluation, Fig. 4a and Fig. S5-S6** (about 7 min on 12 cores): random 8-fold cross-validation over
-   years for all 2,093 cells.
-
-   ```bash
-   python scripts/analysis/run_cv_evaluation.py
-   ```
-
-5. **Future projections, Fig. 4b-c and Fig. S7-S8** (about 5 min): uses the CESM2 cells in `data/raw/cesm2/cells`.
-
-   ```bash
-   python scripts/analysis/project_eos.py
-   ```
-
-   `data/raw/cesm2/cells` was extracted from the CESM2 daily data (about 14 GB, not included) with
-   `download_cesm2.py` (requires `intake-esgf`) and `extract_cesm2_cells.py`, with `FUT_DATA` set to the download
-   folder. `python scripts/analysis/project_eos.py --demo` runs the 20-cell sample.
 
 ## License
 
