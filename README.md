@@ -1,10 +1,6 @@
 # Climate Regimes Shape Divergent Responses of Autumn Phenology across the Northern Hemisphere
 
-Data and code for the main, Extended Data and Supplementary figures.
-
-## Data access
-[10.5281/zenodo.25502343
-](https://doi.org/10.5281/zenodo.25502343)
+Code for the main, Extended Data and Supplementary figures.
 
 ## Project layout
 
