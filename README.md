@@ -10,6 +10,16 @@ Data and code for the main, Extended Data and Supplementary figures.
 
 ```
 data/
+  raw/                    Input data
+    satellite_data/         GIMMS, MODIS and VIIRS phenology; base raster
+    climate_data/           Annual climate tables and daily T, P and radiation images 1982-2024 (about 36 GB)
+    pep725_data/            PEP725 ground observations
+    phenocam_data/          PhenoCam sites
+    flux_data/              FLUXNET sites
+    spruce_data/            SPRUCE warming experiment
+    veg_class_data/         Vegetation classes
+    shapefiles/             Natural Earth coastlines and land (10m and 110m)
+    cesm2/                  CESM2 daily T and P 2025-2100 at the model cells (cells/), and a 20-cell sample
   processed/              Intermediate results produced by scripts/analysis and read by the figure scripts
     preseason_cache/        Preseason T, P, radiation and SOS per pixel (Fig. 2)
     dml/                    Double machine learning coefficients (Fig. 3)
