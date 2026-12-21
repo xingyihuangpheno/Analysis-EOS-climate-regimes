@@ -1,0 +1,16 @@
+numpy
+pandas
+matplotlib
+scipy
+scikit-learn
+statsmodels
+seaborn
+joblib
+rasterio
+geopandas
+shapely
+cartopy
+econml
+pyarrow
+xarray
+netcdf4
