@@ -2,6 +2,9 @@
 
 Data and code for the main, Extended Data and Supplementary figures.
 
+## Data access
+https://zenodo.org/records/23105727
+
 ## Project layout
 
 ```
