@@ -5,13 +5,6 @@ Code for the main, Extended Data and Supplementary figures.
 ## Project layout
 
 ```
-data/
-  processed/              Intermediate results produced by scripts/analysis and read by the figure scripts
-    preseason_cache/        Preseason T, P, radiation and SOS per pixel (Fig. 2)
-    dml/                    Double machine learning coefficients (Fig. 3)
-    model_inputs/           Phenology-model inputs per 1.25 x 0.94 degree cell (EOS, SOS, daily T and P)
-    model_evaluation/       Cross-validated predictions and metrics (Fig. 4a, Fig. S5-S6)
-    projections/            EOS projections 2025-2100 under SSP2-4.5 and SSP5-8.5 (Fig. 4b-c, Fig. S7-S8)
 scripts/
   analysis/               Computations that produce data/processed
   main/                   Fig. 1-4
