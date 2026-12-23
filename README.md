@@ -2,6 +2,10 @@
 
 Code for the main, Extended Data and Supplementary figures.
 
+## Data access
+
+https://doi.org/10.5281/zenodo.25508583
+
 ## Project layout
 
 ```
@@ -66,17 +70,6 @@ Keys: `fig1`-`fig4`, `ed1`-`ed3`, `s1`-`s9`. Each script can also be run on its 
 | Fig. S7 (EOS change, SSP2-4.5) | `scripts/ed_si/fig_s7_combined.py` | `figures/supplementary/Fig_S7.png` |
 | Fig. S8 (EOS change, SSP5-8.5) | `scripts/ed_si/fig_s8_combined.py` | `figures/supplementary/Fig_S8.png` |
 | Fig. S9 | `scripts/ed_si/fig_s9_combined.py` | `figures/supplementary/Fig_S9.png` |
-
-## Phenology models
-
-`scripts/analysis/pt_models.py` defines four threshold models of the end of season (EOS). Cold degree-days
-accumulate from DOY 174, and EOS is the first day the sum reaches a critical threshold:
-
-- **CDD**: rate max(Tb - T, 0); threshold F.
-- **SIAM**: rate max(Tb - T, 0) x max(1 - L/Pb, 0), L = day length; threshold F + b Sa, Sa = z(SOS).
-- **CDDTP**, **SIAMTP**: the CDD and SIAM thresholds multiplied by exp(a D), where
-  D = z(z(P_pre) - z(T_pre)) is a preseason precipitation-minus-temperature index
-  (low D = hot and dry preseason). P_pre and T_pre use each pixel's preseason windows from Fig. 2.
 
 ## License
 
